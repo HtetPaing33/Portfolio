@@ -2,7 +2,7 @@
 
 A single-page personal portfolio with a minimal editorial design, built around a monochrome zinc palette with warm orange accents, Light/Dark mode support, and a floating 3D character avatar in the hero section.
 
-**Live Site:** [https://YOUR-PROJECT.vercel.app](https://phonehtetpaing.vercel.app)
+**Live Site:** [https://phonehtetpaing.vercel.app](https://phonehtetpaing.vercel.app)
 
 ## Features
 
