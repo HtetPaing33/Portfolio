@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phone Htet Paing | Portfolio</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon.png?v=4" />
+  <link rel="shortcut icon" type="image/png" href="./assets/favicon.png?v=4" />
+  <link rel="apple-touch-icon" href="./assets/favicon.png?v=4" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN & Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Zero-flash Theme Initialization (Defaults to Light Mode) -->
+  <script>
+    (function () {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <style>
+    /* Editorial nav link underline animation */
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 1.5px;
+      background-color: #EA580C;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .dark .nav-link::after {
+      background-color: #F97316;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.is-active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body id="top"
+  class="bg-[#F6F6F3] dark:bg-[#0A0A0B] text-[#111113] dark:text-[#F4F4F2] font-sans antialiased selection:bg-orange-600/15 selection:text-orange-600 dark:selection:bg-orange-500/20 dark:selection:text-orange-400 transition-colors duration-200">
+
+  <!-- Subtle Tactile Paper-Grain SVG Overlay -->
+  <div aria-hidden="true" class="fixed inset-0 z-[100] pointer-events-none opacity-[0.025]">
+    <svg class="w-full h-full">
+      <filter id="paper-grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#paper-grain)" />
+    </svg>
+  </div>
+
+  <!-- 3. NAVIGATION BAR -->
+  <header
+    class="sticky top-0 z-50 backdrop-blur-md bg-[#F6F6F3]/85 dark:bg-[#0A0A0B]/85 border-b border-[#E5E5E0] dark:border-[#232327]">
+    <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <!-- Left: Brand -->
+      <a href="#top" class="text-base font-semibold tracking-tight flex items-center gap-0.5">
+        <span>Phone Htet Paing</span><span class="text-[#EA580C] dark:text-[#F97316]">.</span>
+      </a>
+
+      <!-- Center: Desktop Links -->
+      <ul class="hidden md:flex items-center gap-8 text-sm text-[#5C5C63] dark:text-[#9898A0]">
+        <li><a href="#projects" data-nav="projects"
+            class="nav-link hover:text-[#111113] dark:hover:text-[#F4F4F2] transition-colors">Projects</a></li>
+        <li><a href="#about" data-nav="about"
+            class="nav-link hover:text-[#111113] dark:hover:text-[#F4F4F2] transition-colors">About</a></li>
+        <li><a href="#journey" data-nav="journey"
+            class="nav-link hover:text-[#111113] dark:hover:text-[#F4F4F2] transition-colors">Journey</a></li>
+        <li><a href="#community" data-nav="community"
+            class="nav-link hover:text-[#111113] dark:hover:text-[#F4F4F2] transition-colors">Community</a></li>
+        <li><a href="#contact" data-nav="contact"
+            class="nav-link hover:text-[#111113] dark:hover:text-[#F4F4F2] transition-colors">Contact</a></li>
+      </ul>
+
+      <!-- Right: KL Clock + Theme Toggle + Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <span id="kl-clock"
+          class="hidden sm:inline-flex items-center font-mono text-xs text-[#5C5C63] dark:text-[#9898A0] px-2.5 py-1 rounded-md border border-[#E5E5E0] dark:border-[#232327] bg-white/60 dark:bg-[#121214]/60">
+          KL · --:--
+        </span>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle Light/Dark Mode"
+          class="p-2 rounded-md border border-[#E5E5E0] dark:border-[#232327] bg-white dark:bg-[#121214] text-[#111113] dark:text-[#F4F4F2] hover:border-[#EA580C] dark:hover:border-[#F97316] transition-colors">
+          <!-- Sun Icon (shown in Dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <!-- Moon Icon (shown in Light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false"
+          class="md:hidden p-2 rounded-md border border-[#E5E5E0] dark:border-[#232327] bg-white dark:bg-[#121214] text-[#111113] dark:text-[#F4F4F2]">
+          <svg id="menu-icon-open" class="w-4 h-4 block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.75" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.75" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu"
+      class="hidden md:hidden border-t border-[#E5E5E0] dark:border-[#232327] bg-[#F6F6F3] dark:bg-[#0A0A0B]">
+      <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-3 text-sm">
+        <a href="#projects" class="mobile-nav-link py-1.5 text-[#5C5C63] dark:text-[#9898A0] hover:text-[#EA580C]">01 /
+          Projects</a>
+        <a href="#about" class="mobile-nav-link py-1.5 text-[#5C5C63] dark:text-[#9898A0] hover:text-[#EA580C]">02 /
+          About</a>
+        <a href="#journey" class="mobile-nav-link py-1.5 text-[#5C5C63] dark:text-[#9898A0] hover:text-[#EA580C]">03 /
+          Journey</a>
+        <a href="#community" class="mobile-nav-link py-1.5 text-[#5C5C63] dark:text-[#9898A0] hover:text-[#EA580C]">04 /
+          Community</a>
+        <a href="#contact" class="mobile-nav-link py-1.5 text-[#5C5C63] dark:text-[#9898A0] hover:text-[#EA580C]">05 /
+          Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 4. SECTION 00 — ASYMMETRIC EDITORIAL HERO -->
+    <section class="pt-16 pb-24 lg:pt-24 lg:pb-32 px-6">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Left Column (7 Cols) -->
+        <div class="lg:col-span-7 reveal">
+          <!-- Status Pill -->
+          <div
+            class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-[#E5E5E0] dark:border-[#232327] bg-white dark:bg-[#121214] mb-8">
+            <span class="relative flex h-2 w-2">
+              <span
+                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#EA580C] dark:bg-[#F97316] opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-[#EA580C] dark:bg-[#F97316]"></span>
+            </span>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-[#5C5C63] dark:text-[#9898A0]">
+              Year 2 Software Engineering · Sunway University
+            </span>
+          </div>
+
+          <!-- Editorial Headline -->
+          <h1 class="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] mb-5">
+            Phone Htet Paing
+          </h1>
+
+          <p
+            class="text-2xl sm:text-3xl font-medium tracking-tight leading-snug text-[#111113] dark:text-[#F4F4F2] mb-6">
+            Building <span class="font-serif italic font-normal text-[#EA580C] dark:text-[#F97316]">practical</span> web
+            software &amp; learning by doing.
+          </p>
+
+          <p class="text-base sm:text-lg text-[#5C5C63] dark:text-[#9898A0] leading-relaxed max-w-xl mb-9">
+            Software Engineering student in Kuala Lumpur (Sunway × Lancaster University) focused on full-stack web apps,
+            Python problem-solving, and clean systems.
+          </p>
+
+          <!-- Action Row -->
+          <div class="flex flex-wrap items-center gap-4 mb-10">
+            <a href="#projects"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#111113] text-white dark:bg-[#F4F4F2] dark:text-[#111113] hover:bg-[#EA580C] dark:hover:bg-[#F97316] dark:hover:text-white text-sm font-medium transition-colors duration-200">
+              View Projects ↓
+            </a>
+            <a href="#contact"
+              class="inline-flex items-center px-6 py-3 rounded-lg border border-[#E5E5E0] dark:border-[#232327] bg-white dark:bg-[#121214] text-[#111113] dark:text-[#F4F4F2] hover:border-[#111113] dark:hover:border-[#F4F4F2] text-sm font-medium transition-colors duration-200">
+              Get in Touch
+            </a>
+          </div>
+
+          <!-- Quiet Monospace Quick-Links -->
+          <div
+            class="pt-6 border-t border-[#E5E5E0] dark:border-[#232327] flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-[#5C5C63] dark:text-[#9898A0]">
+            <a href="https://github.com/HtetPaing33" target="_blank" rel="noopener noreferrer"
+              class="hover:text-[#EA580C] dark:hover:text-[#F97316] transition-colors">GitHub ↗</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://www.linkedin.com/in/phone-htet-paing-8aa485330/" target="_blank" rel="noopener noreferrer"
+              class="hover:text-[#EA580C] dark:hover:text-[#F97316] transition-colors">LinkedIn ↗</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://www.facebook.com/phonehtet.paing.155404" target="_blank" rel="noopener noreferrer"
+              class="hover:text-[#EA580C] dark:hover:text-[#F97316] transition-colors">Facebook ↗</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://www.instagram.com/phonehtet_paing/" target="_blank" rel="noopener noreferrer"
+              class="hover:text-[#EA580C] dark:hover:text-[#F97316] transition-colors">Instagram ↗</a>
+          </div>
+        </div>
+
+        <!-- Right Column: 3D Avatar (5 Cols) -->
+        <div class="lg:col-span-5 reveal flex items-center justify-center" style="transition-delay: 80ms;">
+          <img src="assets/3D_Character.png" alt="Phone Htet Paing 3D Avatar"
+            class="w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[460px] h-auto object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.08)] dark:drop-shadow-[0_18px_28px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-out hover:-translate-y-2" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECTION 01 — MY PROJECTS -->
+    <section id="projects" class="py-24 px-6 border-t border-[#E5E5E0] dark:border-[#232327]">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-12 reveal">
+          <p class="font-mono text-xs uppercase tracking-widest text-[#EA580C] dark:text-[#F97316] mb-3">
+            01 / My Projects
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">
+            My Projects
+          </h2>
+        </div>
+
+        <!-- Flagship Featured Card (12-col Asymmetric Split) -->
+        <article
+          class="reveal rounded-2xl border border-[#E5E5E0] dark:border-[#232327] hover:border-[#EA580C]/50 dark:hover:border-[#F97316]/50 bg-white dark:bg-[#121214] p-7 sm:p-10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <!-- Left Side (7 Cols) -->
+            <div class="lg:col-span-7">
+              <p class="font-mono text-xs text-[#5C5C63] dark:text-[#9898A0] tracking-wider uppercase mb-3">
+                2026 · Full-Stack &amp; AI
+              </p>
+
+              <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-2">
+                FindBack
+              </h3>
+              <p class="font-serif italic text-lg text-[#5C5C63] dark:text-[#9898A0] mb-5">
+                Campus Lost &amp; Found Web Application
+              </p>
+
+              <p class="text-[#5C5C63] dark:text-[#9898A0] leading-relaxed mb-6">
+                A campus lost-and-found web application built to help university students report, match, and recover
+                lost items quickly using AI-assisted matching.
+              </p>
+
+              <div
+                class="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs text-[#5C5C63] dark:text-[#9898A0] mb-8">
+                <span
+                  class="px-2.5 py-1 rounded border border-[#E5E5E0] dark:border-[#232327] bg-[#F6F6F3] dark:bg-[#0A0A0B]">React</span>
+                <span
+                  class="px-2.5 py-1 rounded border border-[#E5E5E0] dark:border-[#232327] bg-[#F6F6F3] dark:bg-[#0A0A0B]">TypeScript</span>
+                <span
+                  class="px-2.5 py-1 rounded border border-[#E5E5E0] dark:border-[#232327] bg-[#F6F6F3] dark:bg-[#0A0A0B]">Tailwind
+                  CSS</span>
+                <span
+                  class="px-2.5 py-1 rounded border border-[#E5E5E0] dark:border-[#232327] bg-[#F6F6F3] dark:bg-[#0A0A0B]">Gemini
+                  API</span>
+              </div>
+
+              <!-- Replace with direct FindBack repo URL if needed -->
+              <a href="https://github.com/HtetPaing33/FindBack" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#111113] text-white dark:bg-[#F4F4F2] dark:text-[#111113] hover:bg-[#EA580C] dark:hover:bg-[#F97316] dark:hover:text-white text-sm font-medium transition-colors duration-200">
+                View Repository on GitHub ↗
+              </a>
+            </div>
+
+            <!-- Right Side (5 Cols): Minimalist CSS/HTML Browser-Mockup Wireframe -->
+            <div class="lg:col-span-5">
+              <div
+                class="rounded-xl border border-[#E5E5E0] dark:border-[#232327] bg-[#F6F6F3] dark:bg-[#0A0A0B] overflow-hidden">
+                <!-- Window Chrome -->
+                <div
+                  class="px-4 py-2.5 border-b border-[#E5E5E0] dark:border-[#232327] flex items-center justify-between bg-white/70 dark:bg-[#121214]/70">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-[#E5E5E0] dark:bg-[#232327]"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#E5E5E0] dark:bg-[#232327]"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#E5E5E0] dark:bg-[#232327]"></span>
+                  </div>
+                  <span class="font-mono text-[10px] text-[#5C5C63] dark:text-[#9898A0]">findback.campus / match</span>
+                  <span class="w-2 h-2 rounded-full bg-[#EA580C] dark:bg-[#F97316]"></span>
+                </div>
+
+                <!-- Abstract UI Wireframe -->
+                <div class="p-5 space-y-4">
+                  <div class="flex items-center justify-between">
+                    <div class="space-y-1.5">
+                      <div class="h-2.5 w-24 rounded bg-[#111113]/80 dark:bg-[#F4F4F2]/80"></div>
+                      <div class="h-2 w-36 rounded bg-[#5C5C63]/30 dark:bg-[#9898A0]/30"></div>
+                    </div>
+                    <span
+                      class="font-mono text-[10px] px-2 py-0.5 rounded bg-[#EA580C]/10 text-[#EA580C] dark:bg-[#F97316]/15 dark:text-[#F97316]">
+                      96% MATCH
+                    </span>
+                  </div>
+
+                  <div
+                    class="rounded-lg border border-[#E5E5E0] dark:border-[#232327] bg-white dark:bg-[#121214] p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-[10px] text-[#5C5C63] dark:text-[#9898A0]">ITEM_SCAN.AI</span>
+                      <span class="font-mono text-[10px] text-[#EA580C] dark:text-[#F97316]">VERIFIED</span>
+                    </div>
+                    <div class="h-2 w-full rounded bg-[#E5E5E0] dark:bg-[#232327]"></div>
+                    <div class="h-2 w-4/5 rounded bg-[#E5E5E0] dark:bg-[#232327]"></div>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <div
+                      class="rounded-lg border border-[#E5E5E0] dark:border-[#232327] bg-white dark:bg-[#121214] p-3 space-y-1.5">
+                      <div class="h-2 w-12 rounded bg-[#5C5C63]/40 dark:bg-[#9898A0]/40"></div>
+                      <div class="h-2 w-20 rounded bg-[#E5E5E0] dark:bg-[#232327]"></div>
+                    </div>
+                    <div
+                      class="rounded-lg border border-[#EA580C]/40 dark:border-[#F97316]/40 bg-white dark:bg-[#121214] p-3 space-y-1.5">
+                      <div class="h-2 w-14 rounded bg-[#EA580C]/60 dark:bg-[#F97316]/60"></div>
+                      <div class="h-2 w-16 rounded bg-[#E5E5E0] dark:bg-[#232327]"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ADD NEW PROJECT CARD HERE -->
+      </div>
+    </section>
+
+    <!-- 6. SECTION 02 — ABOUT & CAPABILITIES -->
+    <section id="about" class="py-24 px-6 border-t border-[#E5E5E0] dark:border-[#232327]">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-12 reveal">
+          <p class="font-mono text-xs uppercase tracking-widest text-[#EA580C] dark:text-[#F97316] mb-3">
+            02 / About
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">
+            Who I Am
+          </h2>
+        </div>
+
+        <!-- Editorial Bento Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Block A: Bio (2 Cols) -->
+          <div
+            class="reveal lg:col-span-2 rounded-2xl border border-[#E5E5E0] dark:border-[#232327] bg-white dark:bg-[#121214] p-7 sm:p-9 flex flex-col justify-between">
+            <div class="space-y-4 text-base sm:text-lg leading-relaxed text-[#5C5C63] dark:text-[#9898A0]">
+              <p>
+                I'm pursuing a <strong class="font-medium text-[#111113] dark:text-[#F4F4F2]">Bachelor of Software
+                  Engineering (Hons)</strong> at <strong class="font-medium text-[#111113] dark:text-[#F4F4F2]">Sunway
+                  University</strong> (dual-award affiliated with <strong
+                  class="font-medium text-[#111113] dark:text-[#F4F4F2]">Lancaster University</strong>), currently in
+                Year 2.
+              </p>
+              <p>
+                I believe in self-directed learning—writing code hands-on, practicing daily algorithms in Python, and
+                building real web projects from scratch to become a capable Full-Stack Software Engineer.
+              </p>
+            </div>
+          </div>
+
+          <!-- Block B: Key Highlights (1 Col) -->
+          <div
+            class="reveal rounded-2xl border border-[#E5E5E0] dark:border-[#232327] bg-white dark:bg-[#121214] p-7 sm:p-9 flex flex-col justify-between divide-y divide-[#E5E5E0] dark:divide-[#232327]">
+            <div class="pb-4">
+              <p class="font-mono text-3xl font-medium tracking-tight text-[#111113] dark:text-[#F4F4F2]">3.54</p>
+              <p class="text-sm text-[#5C5C63] dark:text-[#9898A0] mt-1">Current CGPA (Dean's List, Apr 2025)</p>
+            </div>
+            <div class="py-4">
+              <p class="font-mono text-3xl font-medium tracking-tight text-[#111113] dark:text-[#F4F4F2]">CCNA</p>
+              <p class="text-sm text-[#5C5C63] dark:text-[#9898A0] mt-1">Cisco Intro to Networks (ITN)</p>
+            </div>
+            <div class="pt-4">
+              <p class="font-mono text-3xl font-medium tracking-tight text-[#EA580C] dark:text-[#F97316]">2026</p>
+              <p class="text-sm text-[#5C5C63] dark:text-[#9898A0] mt-1">GDG DevFest Buildathon Placed</p>
+            </div>
+          </div>
+
+          <!-- Block C: Technical Toolkit (Full Width, 3 Columns) -->
+          <div
+            class="reveal lg:col-span-3 rounded-2xl border border-[#E5E5E0] dark:border-[#232327] bg-white dark:bg-[#121214] p-7 sm:p-9">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div>
+                <h3 class="font-mono text-xs uppercase tracking-widest text-[#EA580C] dark:text-[#F97316] mb-3">
+                  Languages
+                </h3>
+                <p class="text-sm leading-relaxed text-[#111113] dark:text-[#F4F4F2]">
+                  Python, TypeScript, JavaScript, Java, SQL, HTML/CSS
+                </p>
+              </div>
+              <div>
+                <h3 class="font-mono text-xs uppercase tracking-widest text-[#EA580C] dark:text-[#F97316] mb-3">
+                  Frameworks &amp; Tools
+                </h3>
+                <p class="text-sm leading-relaxed text-[#111113] dark:text-[#F4F4F2]">
+                  React, Tailwind CSS, Node.js, Docker, Git &amp; GitHub, Supabase, n8n
+                </p>
+              </div>
+              <div>
+                <h3 class="font-mono text-xs uppercase tracking-widest text-[#EA580C] dark:text-[#F97316] mb-3">
+                  Foundations
+                </h3>
+                <p class="text-sm leading-relaxed text-[#111113] dark:text-[#F4F4F2]">
+                  Data Structures &amp; Algorithms, OOP, Relational Databases, Cisco Networking
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SECTION 03 — JOURNEY / TIMELINE -->
+    <section id="journey" class="py-24 px-6 border-t border-[#E5E5E0] dark:border-[#232327]">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14 reveal">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-[#EA580C] dark:text-[#F97316] mb-3">
+              03 / Journey
+            </p>
+            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">
+              How I Got Here <span class="font-serif italic font-normal text-[#5C5C63] dark:text-[#9898A0]">(2024 —
+                Present)</span>
+            </h2>
+          </div>
+
+          <!-- Interactive Year Filter Pills -->
+          <div
+            class="inline-flex items-center gap-1.5 p-1 rounded-lg border border-[#E5E5E0] dark:border-[#232327] bg-white dark:bg-[#121214] font-mono text-xs self-start">
+            <button type="button" data-year="all"
+              class="timeline-filter px-3 py-1.5 rounded-md bg-[#111113] text-white dark:bg-[#F4F4F2] dark:text-[#111113] transition-colors">
+              All
+            </button>
+            <button type="button" data-year="2026"
+              class="timeline-filter px-3 py-1.5 rounded-md text-[#5C5C63] dark:text-[#9898A0] hover:text-[#111113] dark:hover:text-[#F4F4F2] transition-colors">
+              2026
+            </button>
+            <button type="button" data-year="2025"
+              class="timeline-filter px-3 py-1.5 rounded-md text-[#5C5C63] dark:text-[#9898A0] hover:text-[#111113] dark:hover:text-[#F4F4F2] transition-colors">
+              2025
+            </button>
+            <button type="button" data-year="2024"
+              class="timeline-filter px-3 py-1.5 rounded-md text-[#5C5C63] dark:text-[#9898A0] hover:text-[#111113] dark:hover:text-[#F4F4F2] transition-colors">
+              2024
+            </button>
+          </div>
+        </div>
+
+        <!-- Architectural Vertical Timeline -->
+        <div class="relative pl-6 sm:pl-8 border-l border-[#E5E5E0] dark:border-[#232327] space-y-14">
+
+          <!-- ADD NEW TIMELINE ITEM HERE -->
+
+          <!-- 2026 -->
+          <div class="timeline-group relative reveal" data-group-year="2026">
+            <span
+              class="absolute -left-[29px] sm:-left-[37px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#EA580C] dark:bg-[#F97316] ring-4 ring-[#F6F6F3] dark:ring-[#0A0A0B]"></span>
+
+            <div class="mb-6">
+              <span class="font-mono text-xs text-[#EA580C] dark:text-[#F97316] tracking-wider">2026</span>
+              <h3 class="text-xl font-semibold tracking-tight mt-1">Building, Certifying &amp; Leading</h3>
+            </div>
+
+            <div class="space-y-4">
+              <div
+                class="rounded-xl border border-[#E5E5E0] dark:border-[#232327] bg-white dark:bg-[#121214] p-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                  <h4 class="font-medium">GDG George Town Road-To-DevFest: Buildathon</h4>
+                  <p class="text-sm text-[#5C5C63] dark:text-[#9898A0] mt-1">
+                    Placed with the <em>FindBack</em> campus lost-and-found prototype.
+                  </p>
+                </div>
+                <span class="font-mono text-xs text-[#5C5C63] dark:text-[#9898A0] shrink-0">Dec 2026</span>
+              </div>
+
+              <div
+                class="rounded-xl border border-[#E5E5E0] dark:border-[#232327] bg-white dark:bg-[#121214] p-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                  <h4 class="font-medium">Sunway Desa Mentari Community Project</h4>
+                  <p class="text-sm text-[#5C5C63] dark:text-[#9898A0] mt-1">
+                    Participated in an on-site community sustainability and waste-sorting infrastructure initiative.
+                  </p>
+                </div>
+                <span class="font-mono text-xs text-[#5C5C63] dark:text-[#9898A0] shrink-0">Dec 2026</span>
+              </div>
+
+              <div
+                class="rounded-xl border border-[#E5E5E0] dark:border-[#232327] bg-white dark:bg-[#121214] p-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                  <h4 class="font-medium">Sunway Myanmar Society</h4>
+                  <p class="text-sm text-[#5C5C63] dark:text-[#9898A0] mt-1">
+                    Joined the Secretarial Department (HR Sub-Department) as a volunteer member.
+                  </p>
+                </div>
+                <span class="font-mono text-xs text-[#5C5C63] dark:text-[#9898A0] shrink-0">Nov 2026 – Present</span>
+              </div>
+
+              <div
+                class="rounded-xl border border-[#E5E5E0] dark:border-[#232327] bg-white dark:bg-[#121214] p-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                  <h4 class="font-medium">Cisco CCNA: Introduction to Networks (ITN)</h4>
+                  <p class="text-sm text-[#5C5C63] dark:text-[#9898A0] mt-1">
+                    Earned certification from Cisco Networking Academy after designing multi-router LAN topologies in
+                    Cisco Packet Tracer.
+                  </p>
+                </div>
+                <span class="font-mono text-xs text-[#5C5C63] dark:text-[#9898A0] shrink-0">Jul 2026</span>
+              </div>
+
+              <div
+                class="rounded-xl border border-[#E5E5E0] dark:border-[#232327] bg-white dark:bg-[#121214] p-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                  <h4 class="font-medium">RiseUp Organization</h4>
+                  <p class="text-sm text-[#5C5C63] dark:text-[#9898A0] mt-1">
+                    Began volunteering as an HR Officer &amp; Team Member managing operations, recruitment, and member
+                    support.
+                  </p>
+                </div>
+                <span class="font-mono text-xs text-[#5C5C63] dark:text-[#9898A0] shrink-0">Jun 2026 – Present</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2025 -->
+          <div class="timeline-group relative reveal" data-group-year="2025">
+            <span
+              class="absolute -left-[29px] sm:-left-[37px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#EA580C] dark:bg-[#F97316] ring-4 ring-[#F6F6F3] dark:ring-[#0A0A0B]"></span>
+
+            <div class="mb-6">
+              <span class="font-mono text-xs text-[#EA580C] dark:text-[#F97316] tracking-wider">2025</span>
+              <h3 class="text-xl font-semibold tracking-tight mt-1">University &amp; Core Engineering</h3>
+            </div>
+
+            <div class="space-y-4">
+              <div
+                class="rounded-xl border border-[#E5E5E0] dark:border-[#232327] bg-white dark:bg-[#121214] p-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                  <h4 class="font-medium">Early Engineering Projects</h4>
+                  <p class="text-sm text-[#5C5C63] dark:text-[#9898A0] mt-1">
+                    Built a Python CLI Library Management System, designed a relational SQL database schema (ICAC
+                    Conference Management System), and built responsive web interfaces.
+                  </p>
+                </div>
+                <span class="font-mono text-xs text-[#5C5C63] dark:text-[#9898A0] shrink-0">Dec 2025</span>
+              </div>
+
+              <div
+                class="rounded-xl border border-[#E5E5E0] dark:border-[#232327] bg-white dark:bg-[#121214] p-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                  <h4 class="font-medium">Dean's List Award &amp; Sunway University</h4>
+                  <p class="text-sm text-[#5C5C63] dark:text-[#9898A0] mt-1">
+                    Started the Bachelor of Software Engineering (Hons) dual-award program with Lancaster University in
+                    Kuala Lumpur and earned the Dean's List Award for the April 2025 semester.
+                  </p>
+                </div>
+                <span class="font-mono text-xs text-[#5C5C63] dark:text-[#9898A0] shrink-0">Apr 2025</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2024 -->
+          <div class="timeline-group relative reveal" data-group-year="2024">
+            <span
+              class="absolute -left-[29px] sm:-left-[37px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#EA580C] dark:bg-[#F97316] ring-4 ring-[#F6F6F3] dark:ring-[#0A0A0B]"></span>
+
+            <div class="mb-6">
+              <span class="font-mono text-xs text-[#EA580C] dark:text-[#F97316] tracking-wider">2024</span>
+              <h3 class="text-xl font-semibold tracking-tight mt-1">Foundations</h3>
+            </div>
+
+            <div class="space-y-4">
+              <div
+                class="rounded-xl border border-[#E5E5E0] dark:border-[#232327] bg-white dark:bg-[#121214] p-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                  <h4 class="font-medium">IGCSE O-Levels &amp; OSSD</h4>
+                  <p class="text-sm text-[#5C5C63] dark:text-[#9898A0] mt-1">
+                    Completed secondary qualifications while strengthening English proficiency and self-directed
+                    programming fundamentals.
+                  </p>
+                </div>
+                <span class="font-mono text-xs text-[#5C5C63] dark:text-[#9898A0] shrink-0">2024</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SECTION 04 — VOLUNTEERING & LEADERSHIP -->
+    <section id="community" class="py-24 px-6 border-t border-[#E5E5E0] dark:border-[#232327]">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-12 reveal">
+          <p class="font-mono text-xs uppercase tracking-widest text-[#EA580C] dark:text-[#F97316] mb-3">
+            04 / Leadership &amp; Volunteering
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">
+            Beyond the Screen
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Card 1: RiseUp Organization -->
+          <div
+            class="reveal rounded-2xl border border-[#E5E5E0] dark:border-[#232327] bg-white dark:bg-[#121214] p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-4">
+                <span class="font-mono text-xs text-[#EA580C] dark:text-[#F97316]">2026 – Present · Volunteer</span>
+              </div>
+              <h3 class="text-xl font-semibold tracking-tight">RiseUp Organization</h3>
+              <p class="font-serif italic text-base text-[#5C5C63] dark:text-[#9898A0] mt-0.5 mb-4">
+                HR Officer &amp; Team Member
+              </p>
+              <p class="text-sm leading-relaxed text-[#5C5C63] dark:text-[#9898A0]">
+                Coordinate recruitment interviews, attendance tracking, Zoom meeting operations, meeting minutes,
+                orientation/farewell events, and ongoing member support.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: Sunway Myanmar Society -->
+          <div
+            class="reveal rounded-2xl border border-[#E5E5E0] dark:border-[#232327] bg-white dark:bg-[#121214] p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-4">
+                <span class="font-mono text-xs text-[#EA580C] dark:text-[#F97316]">2026 – Present · Volunteer</span>
+              </div>
+              <h3 class="text-xl font-semibold tracking-tight">Sunway Myanmar Society</h3>
+              <p class="font-serif italic text-base text-[#5C5C63] dark:text-[#9898A0] mt-0.5 mb-4">
+                Secretarial Department (HR Sub-Department)
+              </p>
+              <p class="text-sm leading-relaxed text-[#5C5C63] dark:text-[#9898A0]">
+                Support student community coordination, internal documentation, and HR administrative operations on
+                campus.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SECTION 05 — CONTACT -->
+    <section id="contact" class="py-24 px-6 border-t border-[#E5E5E0] dark:border-[#232327]">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-12 reveal">
+          <p class="font-mono text-xs uppercase tracking-widest text-[#EA580C] dark:text-[#F97316] mb-3">
+            05 / Contact
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">
+            Let's Connect
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <!-- Left Column -->
+          <div class="lg:col-span-5 reveal space-y-6">
+            <p class="text-base sm:text-lg leading-relaxed text-[#5C5C63] dark:text-[#9898A0]">
+              Open to software engineering internships, technical collaborations, or a quick hello. Drop a message and
+              I'll get back to you.
+            </p>
+
+            <div
+              class="rounded-xl border border-[#E5E5E0] dark:border-[#232327] bg-white dark:bg-[#121214] p-5 space-y-4">
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-wider text-[#5C5C63] dark:text-[#9898A0] mb-1.5">
+                  Direct Email
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <a href="mailto:phonehtetpaing51@gmail.com"
+                    class="font-mono text-sm text-[#111113] dark:text-[#F4F4F2] hover:text-[#EA580C] dark:hover:text-[#F97316] transition-colors break-all">
+                    phonehtetpaing51@gmail.com
+                  </a>
+                  <button id="copy-email-btn" type="button"
+                    class="font-mono text-xs px-3 py-1.5 rounded-md border border-[#E5E5E0] dark:border-[#232327] bg-[#F6F6F3] dark:bg-[#0A0A0B] text-[#111113] dark:text-[#F4F4F2] hover:border-[#EA580C] dark:hover:border-[#F97316] transition-colors shrink-0">
+                    Copy Email
+                  </button>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-[#E5E5E0] dark:border-[#232327]">
+                <p class="font-mono text-[11px] uppercase tracking-wider text-[#5C5C63] dark:text-[#9898A0] mb-1">
+                  Location
+                </p>
+                <p class="text-sm text-[#111113] dark:text-[#F4F4F2]">
+                  Based in Bandar Sunway, Kuala Lumpur, Malaysia
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Working FormSubmit Form -->
+          <div class="lg:col-span-7 reveal">
+            <form action="https://formsubmit.co/phonehtetpaing51@gmail.com" method="POST"
+              class="rounded-2xl border border-[#E5E5E0] dark:border-[#232327] bg-white dark:bg-[#121214] p-7 sm:p-8 space-y-5">
+              <input type="hidden" name="_subject" value="New Portfolio Message!" />
+              <input type="hidden" name="_captcha" value="false" />
+
+              <div>
+                <label for="contact-name"
+                  class="block font-mono text-xs uppercase tracking-wider text-[#5C5C63] dark:text-[#9898A0] mb-2">
+                  Name
+                </label>
+                <input id="contact-name" type="text" name="name" placeholder="Your name" required
+                  class="w-full px-4 py-3 rounded-lg border border-[#E5E5E0] dark:border-[#232327] bg-[#F6F6F3]/60 dark:bg-[#0A0A0B]/60 text-[#111113] dark:text-[#F4F4F2] placeholder:text-[#5C5C63]/60 dark:placeholder:text-[#9898A0]/60 focus:border-orange-600 dark:focus:border-orange-500 focus:outline-none transition-colors" />
+              </div>
+
+              <div>
+                <label for="contact-email"
+                  class="block font-mono text-xs uppercase tracking-wider text-[#5C5C63] dark:text-[#9898A0] mb-2">
+                  Email
+                </label>
+                <input id="contact-email" type="email" name="email" placeholder="you@example.com" required
+                  class="w-full px-4 py-3 rounded-lg border border-[#E5E5E0] dark:border-[#232327] bg-[#F6F6F3]/60 dark:bg-[#0A0A0B]/60 text-[#111113] dark:text-[#F4F4F2] placeholder:text-[#5C5C63]/60 dark:placeholder:text-[#9898A0]/60 focus:border-orange-600 dark:focus:border-orange-500 focus:outline-none transition-colors" />
+              </div>
+
+              <div>
+                <label for="contact-message"
+                  class="block font-mono text-xs uppercase tracking-wider text-[#5C5C63] dark:text-[#9898A0] mb-2">
+                  Message
+                </label>
+                <textarea id="contact-message" name="message" rows="5" placeholder="How can I help?" required
+                  class="w-full px-4 py-3 rounded-lg border border-[#E5E5E0] dark:border-[#232327] bg-[#F6F6F3]/60 dark:bg-[#0A0A0B]/60 text-[#111113] dark:text-[#F4F4F2] placeholder:text-[#5C5C63]/60 dark:placeholder:text-[#9898A0]/60 focus:border-orange-600 dark:focus:border-orange-500 focus:outline-none transition-colors"></textarea>
+              </div>
+
+              <button type="submit"
+                class="w-full px-6 py-3 rounded-lg bg-[#111113] text-white dark:bg-[#F4F4F2] dark:text-[#111113] hover:bg-[#EA580C] dark:hover:bg-[#F97316] dark:hover:text-white text-sm font-medium transition-colors duration-200">
+                Send Message →
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-[#E5E5E0] dark:border-[#232327] py-10 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <p class="font-mono text-xs text-[#5C5C63] dark:text-[#9898A0]">Designed &amp; built with restraint.</p>
+
+      <!-- Social Links -->
+      <div class="flex flex-wrap items-center gap-5 text-sm text-[#5C5C63] dark:text-[#9898A0]">
+        <a href="https://github.com/HtetPaing33" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 hover:text-[#EA580C] dark:hover:text-[#F97316] transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <a href="https://www.linkedin.com/in/phone-htet-paing-8aa485330/" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 hover:text-[#EA580C] dark:hover:text-[#F97316] transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <a href="https://www.facebook.com/phonehtet.paing.155404" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 hover:text-[#EA580C] dark:hover:text-[#F97316] transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95Z" />
+          </svg>
+          <span>Facebook</span>
+        </a>
+
+        <a href="https://www.instagram.com/phonehtet_paing/" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 hover:text-[#EA580C] dark:hover:text-[#F97316] transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+          <span>Instagram</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 10. MICRO-INTERACTIONS (VANILLA JS) -->
+  <script>
+    (function () {
+      // 1. Light / Dark Mode Toggle
+      const themeToggle = document.getElementById('theme-toggle');
+      const root = document.documentElement;
+
+      themeToggle.addEventListener('click', () => {
+        root.classList.toggle('dark');
+        localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      // 2. Live Kuala Lumpur Clock
+      const clockEl = document.getElementById('kl-clock');
+      function updateClock() {
+        const now = new Date();
+        const formatted = now.toLocaleTimeString('en-US', {
+          timeZone: 'Asia/Kuala_Lumpur',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true,
+        });
+        clockEl.textContent = 'KL · ' + formatted;
+      }
+      updateClock();
+      setInterval(updateClock, 30000);
+
+      // 3. Mobile Hamburger Menu Drawer
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      function setMobileMenu(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        mobileBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      mobileBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        setMobileMenu(!isOpen);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      // 4. Staggered Scroll-Reveal (IntersectionObserver)
+      const reveals = document.querySelectorAll('.reveal');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        reveals.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+        );
+        reveals.forEach((el) => revealObserver.observe(el));
+      }
+
+      // 5. Active Navigation Highlight on Scroll
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      const navObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach((link) => {
+                const active = link.getAttribute('data-nav') === id;
+                link.classList.toggle('is-active', active);
+                link.classList.toggle('text-[#111113]', active);
+                link.classList.toggle('dark:text-[#F4F4F2]', active);
+              });
+            }
+          });
+        },
+        { rootMargin: '-40% 0px -50% 0px' }
+      );
+      sections.forEach((section) => navObserver.observe(section));
+
+      // 6. Journey Timeline Interactive Year Filter
+      const filterBtns = document.querySelectorAll('.timeline-filter');
+      const timelineGroups = document.querySelectorAll('.timeline-group');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const year = btn.getAttribute('data-year');
+
+          filterBtns.forEach((b) => {
+            const isSelected = b === btn;
+            b.classList.toggle('bg-[#111113]', isSelected);
+            b.classList.toggle('text-white', isSelected);
+            b.classList.toggle('dark:bg-[#F4F4F2]', isSelected);
+            b.classList.toggle('dark:text-[#111113]', isSelected);
+            b.classList.toggle('text-[#5C5C63]', !isSelected);
+            b.classList.toggle('dark:text-[#9898A0]', !isSelected);
+          });
+
+          timelineGroups.forEach((group) => {
+            const groupYear = group.getAttribute('data-group-year');
+            const show = year === 'all' || groupYear === year;
+            group.classList.toggle('hidden', !show);
+            if (show) {
+              group.classList.add('is-visible');
+            }
+          });
+        });
+      });
+
+      // 7. Copy Email Button
+      const copyBtn = document.getElementById('copy-email-btn');
+      const emailText = 'phonehtetpaing51@gmail.com';
+
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(emailText);
+        } catch {
+          const temp = document.createElement('textarea');
+          temp.value = emailText;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+        }
+
+        copyBtn.textContent = 'Copied ✓';
+        copyBtn.classList.add('text-[#EA580C]', 'dark:text-[#F97316]', 'border-[#EA580C]', 'dark:border-[#F97316]');
+
+        setTimeout(() => {
+          copyBtn.textContent = 'Copy Email';
+          copyBtn.classList.remove('text-[#EA580C]', 'dark:text-[#F97316]', 'border-[#EA580C]', 'dark:border-[#F97316]');
+        }, 2000);
+      });
+    })();
+  </script>
+</body>
+
+</html>
