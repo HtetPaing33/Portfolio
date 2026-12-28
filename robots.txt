@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://phonehtetpaing.vercel.app/sitemap.xml
